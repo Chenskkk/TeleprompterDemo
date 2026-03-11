@@ -1,24 +1,27 @@
-//
-//  ContentView.swift
-//  TeleprompterDemo
-//
-//  Created by chensenke on 2026/3/5.
-//
-
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
-}
+    @EnvironmentObject private var store: ScriptStore
 
-#Preview {
-    ContentView()
+    var body: some View {
+        TabView {
+            ScriptListView()
+                .tabItem {
+                    Label("稿件", systemImage: "doc.text")
+                }
+
+            PrompterView()
+                .tabItem {
+                    Label("提词", systemImage: "text.viewfinder")
+                }
+        }
+        .toolbarColorScheme(.dark, for: .tabBar)
+        .toolbarBackground(.visible, for: .tabBar)
+        .toolbarBackground(Color.black.opacity(0.82), for: .tabBar)
+        .onAppear {
+            if store.selectedScriptID == nil {
+                store.selectedScriptID = store.scripts.first?.id
+            }
+        }
+    }
 }
